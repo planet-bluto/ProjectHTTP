@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cklx718j30sud"]
+
+[ext_resource type="Shader" uid="uid://c2k5aq3ceyjms" path="res://common/shaders/palette_toon_shader.tres" id="2_4qva7"]
+[ext_resource type="Texture2D" uid="uid://bfqwhweb4otkl" path="res://characters/kero/textures/kero_texture.png" id="2_b5axs"]
+[ext_resource type="Texture2D" uid="uid://b7msp6k47i8cq" path="res://characters/kero/textures/kero_texture_template.png" id="3_so4d5"]
+
+[resource]
+resource_name = "Colorz"
+render_priority = 0
+shader = ExtResource("2_4qva7")
+shader_parameter/LIGHT_SENSITIVITY = 0.375
+shader_parameter/wrap = 0.0
+shader_parameter/use_shadows = true
+shader_parameter/use_override = true
+shader_parameter/swatch_base_1 = Color(0.737255, 0.952941, 0.0784314, 1)
+shader_parameter/swatch_shade_1 = Color(0.368627, 0.756863, 0, 1)
+shader_parameter/swatch_base_2 = Color(1, 0.278431, 0.278431, 1)
+shader_parameter/swatch_shade_2 = Color(0.92549, 0, 0.207843, 1)
+shader_parameter/swatch_base_3 = Color(0.607843, 0.227451, 0.0862745, 1)
+shader_parameter/swatch_shade_3 = Color(0.415686, 0.0941176, 0.0470588, 1)
+shader_parameter/swatch_base_4 = Color(0.0941176, 0.854902, 0.737255, 1)
+shader_parameter/swatch_shade_4 = Color(0.0352941, 0.611765, 0.756863, 1)
+shader_parameter/template_texture = ExtResource("3_so4d5")
+shader_parameter/override_texture = ExtResource("2_b5axs")

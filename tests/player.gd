@@ -1,0 +1,111 @@
+extends StaticBody3D
+
+const BASICALLY_ZERO = 0.1
+
+@export var WEIGHT = 2.0
+@export var ACCEL = 1.3
+@export var MAX_SPEED = 80.0
+@export var TURN_SPEED = 0.15
+@export var LERP_TURN_SPEED = 0.07
+@export var MAX_TURN = 2.2
+@export var TURN_FRIC = 1.1
+@export var FRIC = 1.03
+
+var grounded = false
+var motion = Vector3()
+var speed_mult = 0.0
+
+var target_turn_dir = 0.0
+var turn_dir = 0.0
+
+var state := ""
+var _prev_state := state
+
+@onready var GroundDetection: ShapeCast3D = $GroundDetection
+@onready var Pivot: Node3D = $Pivot
+@onready var CamPivot: Node3D = $CamPivot
+@onready var Cam: Node3D = $CamPivot/Camera3D
+@onready var Anims: AnimationPlayer = $Pivot/kero_2/AnimationPlayer
+
+func _physics_process(delta: float) -> void:
+	
+	if (Input.is_action_pressed("DRIVE")):
+		motion.z -= ACCEL
+	else:
+		motion.z /= FRIC
+	
+	motion.z = clamp(motion.z, -MAX_SPEED, 0.0)
+	
+	#if (Input.is_action_pressed("L") or Input.is_action_pressed("R")):
+	#	turn_dir += -TURN_SPEED if Input.is_action_pressed("R") else TURN_SPEED
+	#	turn_dir = clamp(turn_dir, -1.0, 1.0)
+	#else:
+	#	if (abs(turn_dir) >= TURN_SPEED):
+	#		turn_dir /= TURN_FRIC
+	#	else:
+	#		turn_dir = 0.0
+	
+	if (Input.is_action_pressed("L") or Input.is_action_pressed("R")):
+		target_turn_dir = -1.0 if Input.is_action_pressed("R") else 1.0
+	else:
+		target_turn_dir = 0.0
+	
+	turn_dir = lerp(turn_dir, target_turn_dir, LERP_TURN_SPEED)
+	
+	var turn_mult = (turn_dir * remap(speed_mult, 0.0, 1.0, 3.5, 1.0)) * speed_mult
+	
+	print("turn_dir: ", turn_dir)
+	
+	CamPivot.rotation.y = lerp_angle(CamPivot.rotation.y, deg_to_rad((turn_mult * 10.0)), 0.05)
+	Cam.rotation_degrees.z = lerp(Cam.rotation_degrees.z, (turn_mult * 10.0), 0.035)
+	
+	Pivot.rotation_degrees.z = lerp(Pivot.rotation_degrees.z, (turn_dir * 20.0), 0.8)
+	
+	if (Anims.current_animation == "DRIVE"): Anims.speed_scale = remap(speed_mult, 0.0, 1.0, 1.35, 0.8)
+	else: Anims.speed_scale = 1.0
+	#
+	#print("(post) turn_dir: ", turn_dir)
+	
+	#var speed_mult = (abs(motion.z) / MAX_SPEED)
+	rotation.y += deg_to_rad((turn_mult * MAX_TURN))
+	
+	if (GroundDetection.is_colliding()):
+		grounded = true
+		_grounded_process(delta)
+	else:
+		grounded = false
+		_ungrounded_process(delta)
+	
+	move_and_collide((motion * delta).rotated(Vector3.UP, global_rotation.y))
+	
+	speed_mult = (abs(motion.z) / MAX_SPEED)
+	
+	Pivot.global_rotation.y = global_rotation.y
+	
+	Pivot.global_position = Pivot.global_position.lerp(global_position, 0.9)
+	
+	state = _state_determine()
+	_state_process()
+
+func _grounded_process(delta):
+	motion.y = 0.0
+
+func _ungrounded_process(delta):
+	motion.y -= WEIGHT
+	motion.y = clamp(motion.y, -INF, 100.0)
+
+func _state_process():
+	if (_prev_state != state):
+		_prev_state = state
+		
+		if (not Anims.has_animation(state)): return
+		Anims.play(state, 0.3)
+
+func _state_determine():
+	if (not grounded):
+		return "IDLE_AIR"
+	
+	if (Input.is_action_pressed("DRIVE") or speed_mult > 0.4):
+		return "DRIVE"
+	
+	return "IDLE"

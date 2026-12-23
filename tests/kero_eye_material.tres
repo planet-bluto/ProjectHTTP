@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c2spdtqvnlhc3"]
+
+[ext_resource type="Shader" uid="uid://cstc2fhinwi5g" path="res://common/shaders/basic_toon.tres" id="2_7o3nw"]
+
+[resource]
+resource_name = "Colorz"
+render_priority = 0
+shader = ExtResource("2_7o3nw")
+shader_parameter/LIGHT_SENSITIVITY = 1.0
+shader_parameter/wrap = 1.0
+shader_parameter/use_shadows = true
+shader_parameter/swatch_base = Color(1, 1, 1, 1)
+shader_parameter/swatch_shade = Color(0.666667, 0.980392, 1, 1)
