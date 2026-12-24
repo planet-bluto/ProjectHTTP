@@ -6,9 +6,10 @@ const BASICALLY_ZERO = 0.1
 @export var ACCEL = 1.3
 @export var MAX_SPEED = 80.0
 @export var TURN_SPEED = 0.15
-@export var LERP_TURN_SPEED = 0.07
-@export var MAX_TURN = 2.2
-@export var TURN_FRIC = 1.1
+@export var LERP_TURN_SPEED = 0.12
+@export var TURN_CURVE = 1.2
+@export var MAX_TURN = 2.1
+@export var TURN_FRIC = 1.23
 @export var FRIC = 1.03
 
 var grounded = false
@@ -52,14 +53,17 @@ func _physics_process(delta: float) -> void:
 	
 	turn_dir = lerp(turn_dir, target_turn_dir, LERP_TURN_SPEED)
 	
-	var turn_mult = (turn_dir * remap(speed_mult, 0.0, 1.0, 3.5, 1.0)) * speed_mult
+	var eased_turn_dir = ease(abs(turn_dir), TURN_CURVE) * sign(turn_dir)
+	
+	var turn_mult = (eased_turn_dir * remap(speed_mult, 0.0, 1.0, 3.5, 1.0)) * ease(speed_mult, 1.67)
 	
 	print("turn_dir: ", turn_dir)
 	
-	CamPivot.rotation.y = lerp_angle(CamPivot.rotation.y, deg_to_rad((turn_mult * 10.0)), 0.05)
-	Cam.rotation_degrees.z = lerp(Cam.rotation_degrees.z, (turn_mult * 10.0), 0.035)
+	CamPivot.rotation.y = lerp_angle(CamPivot.rotation.y, deg_to_rad((-turn_mult * 15.0)), 0.07)
+	Cam.rotation_degrees.z = lerp(Cam.rotation_degrees.z, (turn_mult * 3.0), 0.05)
 	
 	Pivot.rotation_degrees.z = lerp(Pivot.rotation_degrees.z, (turn_dir * 20.0), 0.8)
+	Pivot.global_rotation.y = lerp_angle(Pivot.global_rotation.y, deg_to_rad(global_rotation_degrees.y + (turn_mult * 15.0)), 0.1)
 	
 	if (Anims.current_animation == "DRIVE"): Anims.speed_scale = remap(speed_mult, 0.0, 1.0, 1.35, 0.8)
 	else: Anims.speed_scale = 1.0
@@ -80,9 +84,9 @@ func _physics_process(delta: float) -> void:
 	
 	speed_mult = (abs(motion.z) / MAX_SPEED)
 	
-	Pivot.global_rotation.y = global_rotation.y
+	#Pivot.global_rotation.y = global_rotation.y
 	
-	Pivot.global_position = Pivot.global_position.lerp(global_position, 0.9)
+	Pivot.global_position = global_position
 	
 	state = _state_determine()
 	_state_process()
