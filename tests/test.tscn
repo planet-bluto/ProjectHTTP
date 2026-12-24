@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bmy5uhif2ecmx"]
 
 [ext_resource type="Script" uid="uid://lw4s6idswdp0" path="res://tests/player.gd" id="1_eig8f"]
+[ext_resource type="Curve" uid="uid://d4jieu1g710od" path="res://tests/skate_turn_curve.tres" id="2_jenrn"]
 [ext_resource type="PackedScene" uid="uid://2keyvh0vvr6n" path="res://tests/kero_2.glb" id="2_ry45r"]
 [ext_resource type="Texture2D" uid="uid://dx44to25l4wnm" path="res://tests/dark_grey_checker.png" id="3_7517i"]
 [ext_resource type="Material" uid="uid://bj5qm2fnrxtth" path="res://tests/overlay_outline.tres" id="3_dsb46"]
@@ -23,8 +24,8 @@ glow_enabled = true
 friction = 0.0
 
 [sub_resource type="Curve" id="Curve_uofsi"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.13064714, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.5), 0.0, 0.0, 0, 0]
-point_count = 3
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.4861304, 0.065678), 0.42139167, 0.42139167, 0, 0, Vector2(0.72538143, 0.6218221), 3.5076904, 3.5076904, 0, 0, Vector2(0.8085992, 1), 4.41969, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 5
 
 [sub_resource type="BoxMesh" id="BoxMesh_ry45r"]
 size = Vector3(1, 2, 1)
@@ -70,7 +71,12 @@ shadow_enabled = true
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 8.896784, 0)
 physics_material_override = SubResource("PhysicsMaterial_ry45r")
 script = ExtResource("1_eig8f")
-turn_curve = SubResource("Curve_uofsi")
+ACCEL = 1.14
+LERP_TURN_SPEED = 0.237
+MAX_TURN = 1.91
+FRIC = 1.02
+turn_input_easing_curve = SubResource("Curve_uofsi")
+turn_multiplier_over_acceleration_curve = ExtResource("2_jenrn")
 
 [node name="Pivot" type="Node3D" parent="Player" unique_id=887639095]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 8.896784, 0)

@@ -10,4 +10,4 @@ grow_amount = 1.239
 stencil_mode = 1
 stencil_flags = 2
 stencil_reference = 2
-stencil_outline_thickness = 0.7
+stencil_outline_thickness = 0.98
