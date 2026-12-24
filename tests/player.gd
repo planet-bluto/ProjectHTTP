@@ -4,12 +4,14 @@ const BASICALLY_ZERO = 0.1
 
 @export var WEIGHT = 2.0
 @export var ACCEL = 1.3
-@export var MAX_SPEED = 80.0
-@export var TURN_SPEED = 0.15
-@export var LERP_TURN_SPEED = 0.23
-@export var MAX_TURN = 2.0
-#@export var TURN_FRIC = 1.23
 @export var FRIC = 1.03
+
+@export var MAX_SPEED = 80.0
+#@export var TURN_SPEED = 0.15
+@export var MAX_TURN = 2.0
+@export var TURN_LERP_VALUE = 0.43
+@export var TURN_ADJUSTMENT_LERP_VALUE = 0.094
+#@export var TURN_FRIC = 1.23
 
 var grounded = false
 var motion = Vector3()
@@ -56,7 +58,7 @@ func _physics_process(delta: float) -> void:
 	#else:
 	#	target_turn_dir = 0.0
 	
-	turn_dir = lerp(turn_dir, target_turn_dir, LERP_TURN_SPEED)
+	turn_dir = lerp(turn_dir, target_turn_dir, TURN_LERP_VALUE)
 	
 	var eased_turn_dir = turn_input_easing_curve.sample(abs(turn_dir)) * sign(turn_dir)
 	
@@ -65,19 +67,21 @@ func _physics_process(delta: float) -> void:
 	
 	#print("turn_dir: ", turn_dir)
 	
-	CamPivot.rotation.y = lerp_angle(CamPivot.rotation.y, deg_to_rad((-turn_mult * 15.0)), 0.07)
-	Cam.rotation_degrees.z = lerp(Cam.rotation_degrees.z, (turn_mult * 3.0), 0.05)
+	#CamPivot.rotation.y = lerp_angle(CamPivot.rotation.y, deg_to_rad((-turn_mult * 15.0)), 0.07)
+	#Cam.rotation_degrees.z = lerp(Cam.rotation_degrees.z, (turn_mult * 3.0), 0.05)
 	
 	Pivot.rotation_degrees.z = lerp(Pivot.rotation_degrees.z, (turn_dir * 8.0), 0.8)
-	Pivot.global_rotation.y = lerp_angle(Pivot.global_rotation.y, deg_to_rad(global_rotation_degrees.y + (turn_mult * 30.0)), 0.1)
+	#Pivot.global_rotation.y = lerp_angle(Pivot.global_rotation.y, deg_to_rad(global_rotation_degrees.y + (turn_mult * 30.0)), 0.1)
 	
 	if (Anims.current_animation == "DRIVE"): Anims.speed_scale = remap(accerlation_progress, 0.0, 1.0, 1.35, 0.8)
 	else: Anims.speed_scale = 1.0
 	#
 	#print("(post) turn_dir: ", turn_dir)
+	print("turn_mult: ", turn_mult)
 	
 	#var accerlation_progress = (abs(motion.z) / MAX_SPEED)
-	rotation.y += deg_to_rad((turn_mult * MAX_TURN))
+	Pivot.global_rotation.y += deg_to_rad((turn_mult * MAX_TURN))
+	global_rotation.y = lerp_angle(global_rotation.y, Pivot.global_rotation.y, TURN_ADJUSTMENT_LERP_VALUE)
 	
 	if (GroundDetection.is_colliding()):
 		grounded = true

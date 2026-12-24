@@ -24,8 +24,8 @@ glow_enabled = true
 friction = 0.0
 
 [sub_resource type="Curve" id="Curve_uofsi"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.4861304, 0.065678), 0.42139167, 0.42139167, 0, 0, Vector2(0.72538143, 0.6218221), 3.5076904, 3.5076904, 0, 0, Vector2(0.8085992, 1), 4.41969, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 5
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.4659232, 0.33122367), 1.4445723, 1.4445723, 0, 0, Vector2(0.7292442, 1), 4.41969, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
 
 [sub_resource type="BoxMesh" id="BoxMesh_ry45r"]
 size = Vector3(1, 2, 1)
@@ -72,9 +72,8 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 8
 physics_material_override = SubResource("PhysicsMaterial_ry45r")
 script = ExtResource("1_eig8f")
 ACCEL = 1.14
-LERP_TURN_SPEED = 0.237
-MAX_TURN = 1.91
 FRIC = 1.02
+MAX_TURN = 1.91
 turn_input_easing_curve = SubResource("Curve_uofsi")
 turn_multiplier_over_acceleration_curve = ExtResource("2_jenrn")
 
