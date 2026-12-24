@@ -73,7 +73,8 @@ physics_material_override = SubResource("PhysicsMaterial_ry45r")
 script = ExtResource("1_eig8f")
 ACCEL = 1.14
 FRIC = 1.02
-MAX_TURN = 1.91
+TURN_LERP_VALUE = 0.429
+TURN_ADJUSTMENT_LERP_VALUE = 0.1
 turn_input_easing_curve = SubResource("Curve_uofsi")
 turn_multiplier_over_acceleration_curve = ExtResource("2_jenrn")
 

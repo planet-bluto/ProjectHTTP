@@ -19,6 +19,7 @@ var accerlation_progress = 0.0
 
 var target_turn_dir = 0.0
 var turn_dir = 0.0
+var turn_sign := 1
 
 @export var turn_input_easing_curve: Curve
 @export var turn_multiplier_over_acceleration_curve: Curve
@@ -58,9 +59,13 @@ func _physics_process(delta: float) -> void:
 	#else:
 	#	target_turn_dir = 0.0
 	
+	turn_sign = sign(target_turn_dir) if sign(target_turn_dir) != 0.0 else turn_sign
+	
 	turn_dir = lerp(turn_dir, target_turn_dir, TURN_LERP_VALUE)
 	
-	var eased_turn_dir = turn_input_easing_curve.sample(abs(turn_dir)) * sign(turn_dir)
+	#turn_dir = spring(abs(turn_dir), abs(target_turn_dir), 0.2, 0.09, "turn") * turn_sign
+	
+	var eased_turn_dir = turn_input_easing_curve.sample(abs(turn_dir)) * turn_sign
 	
 	#var turn_mult = (eased_turn_dir * remap(accerlation_progress, 0.0, 1.0, 3.9, 1.0)) * ease(accerlation_progress, 1.35)
 	var turn_mult = turn_multiplier_over_acceleration_curve.sample(accerlation_progress) * eased_turn_dir
@@ -70,17 +75,18 @@ func _physics_process(delta: float) -> void:
 	#CamPivot.rotation.y = lerp_angle(CamPivot.rotation.y, deg_to_rad((-turn_mult * 15.0)), 0.07)
 	#Cam.rotation_degrees.z = lerp(Cam.rotation_degrees.z, (turn_mult * 3.0), 0.05)
 	
-	Pivot.rotation_degrees.z = lerp(Pivot.rotation_degrees.z, (turn_dir * 8.0), 0.8)
+	Pivot.rotation_degrees.z = lerp(Pivot.rotation_degrees.z, (turn_dir * 8.0), 0.08)
 	#Pivot.global_rotation.y = lerp_angle(Pivot.global_rotation.y, deg_to_rad(global_rotation_degrees.y + (turn_mult * 30.0)), 0.1)
 	
 	if (Anims.current_animation == "DRIVE"): Anims.speed_scale = remap(accerlation_progress, 0.0, 1.0, 1.35, 0.8)
 	else: Anims.speed_scale = 1.0
 	#
 	#print("(post) turn_dir: ", turn_dir)
-	print("turn_mult: ", turn_mult)
+	#print("turn_mult: ", turn_mult)
 	
 	#var accerlation_progress = (abs(motion.z) / MAX_SPEED)
 	Pivot.global_rotation.y += deg_to_rad((turn_mult * MAX_TURN))
+	#global_rotation.y = lerp_angle(global_rotation.y, Pivot.global_rotation.y, TURN_ADJUSTMENT_LERP_VALUE)
 	global_rotation.y = lerp_angle(global_rotation.y, Pivot.global_rotation.y, TURN_ADJUSTMENT_LERP_VALUE)
 	
 	if (GroundDetection.is_colliding()):
