@@ -55,7 +55,7 @@ func _physics_process(delta: float) -> void:
 	
 	var eased_turn_dir = ease(abs(turn_dir), TURN_CURVE) * sign(turn_dir)
 	
-	var turn_mult = (eased_turn_dir * remap(speed_mult, 0.0, 1.0, 3.5, 1.0)) * ease(speed_mult, 1.67)
+	var turn_mult = (eased_turn_dir * remap(speed_mult, 0.0, 1.0, 3.9, 1.0)) * ease(speed_mult, 1.35)
 	
 	print("turn_dir: ", turn_dir)
 	
@@ -63,7 +63,7 @@ func _physics_process(delta: float) -> void:
 	Cam.rotation_degrees.z = lerp(Cam.rotation_degrees.z, (turn_mult * 3.0), 0.05)
 	
 	Pivot.rotation_degrees.z = lerp(Pivot.rotation_degrees.z, (turn_dir * 20.0), 0.8)
-	Pivot.global_rotation.y = lerp_angle(Pivot.global_rotation.y, deg_to_rad(global_rotation_degrees.y + (turn_mult * 15.0)), 0.1)
+	Pivot.global_rotation.y = lerp_angle(Pivot.global_rotation.y, deg_to_rad(global_rotation_degrees.y + (turn_mult * 25.0)), 0.1)
 	
 	if (Anims.current_animation == "DRIVE"): Anims.speed_scale = remap(speed_mult, 0.0, 1.0, 1.35, 0.8)
 	else: Anims.speed_scale = 1.0
