@@ -19,6 +19,8 @@ var speed_mult = 0.0
 var target_turn_dir = 0.0
 var turn_dir = 0.0
 
+@export var turn_curve: Curve
+
 var state := ""
 var _prev_state := state
 
@@ -46,10 +48,13 @@ func _physics_process(delta: float) -> void:
 	#	else:
 	#		turn_dir = 0.0
 	
-	if (Input.is_action_pressed("L") or Input.is_action_pressed("R")):
-		target_turn_dir = -1.0 if Input.is_action_pressed("R") else 1.0
-	else:
-		target_turn_dir = 0.0
+	var joy_dir = Input.get_vector("L", "R", "U", "D")
+	target_turn_dir = -joy_dir.x
+	
+	#if (Input.is_action_pressed("L") or Input.is_action_pressed("R")):
+	#	target_turn_dir = -1.0 if Input.is_action_pressed("R") else 1.0
+	#else:
+	#	target_turn_dir = 0.0
 	
 	turn_dir = lerp(turn_dir, target_turn_dir, LERP_TURN_SPEED)
 	
@@ -62,8 +67,8 @@ func _physics_process(delta: float) -> void:
 	CamPivot.rotation.y = lerp_angle(CamPivot.rotation.y, deg_to_rad((-turn_mult * 15.0)), 0.07)
 	Cam.rotation_degrees.z = lerp(Cam.rotation_degrees.z, (turn_mult * 3.0), 0.05)
 	
-	Pivot.rotation_degrees.z = lerp(Pivot.rotation_degrees.z, (turn_dir * 20.0), 0.8)
-	Pivot.global_rotation.y = lerp_angle(Pivot.global_rotation.y, deg_to_rad(global_rotation_degrees.y + (turn_mult * 25.0)), 0.1)
+	Pivot.rotation_degrees.z = lerp(Pivot.rotation_degrees.z, (turn_dir * 8.0), 0.8)
+	Pivot.global_rotation.y = lerp_angle(Pivot.global_rotation.y, deg_to_rad(global_rotation_degrees.y + (turn_mult * 30.0)), 0.1)
 	
 	if (Anims.current_animation == "DRIVE"): Anims.speed_scale = remap(speed_mult, 0.0, 1.0, 1.35, 0.8)
 	else: Anims.speed_scale = 1.0
