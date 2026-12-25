@@ -1,4 +1,4 @@
-extends StaticBody3D
+extends CharacterBody3D
 
 const BASICALLY_ZERO = 0.1
 
@@ -96,7 +96,9 @@ func _physics_process(delta: float) -> void:
 		grounded = false
 		_ungrounded_process(delta)
 	
-	move_and_collide((motion * delta).rotated(Vector3.UP, global_rotation.y))
+	var delta_mult = (delta / (1.0 / 60.0))
+	velocity = ((motion * delta_mult).rotated(Vector3.UP, global_rotation.y))
+	move_and_slide()
 	
 	accerlation_progress = (abs(motion.z) / MAX_SPEED)
 	
