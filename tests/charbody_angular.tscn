@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://qwo05l5eu848"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gw3jd"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_u3s0r"]
+sky_material = SubResource("ProceduralSkyMaterial_gw3jd")
+
+[sub_resource type="Environment" id="Environment_kfski"]
+background_mode = 2
+sky = SubResource("Sky_u3s0r")
+glow_enabled = true
+
+[sub_resource type="GDScript" id="GDScript_gw3jd"]
+resource_name = "TestCharBody"
+script/source = "extends CharacterBody3D
+
+@export var rigid: RigidBody3D
+
+var motion = Vector3.ZERO
+var grav = 0.7
+var max_y_velo = 20.0
+
+func _physics_process(delta: float) -> void:
+	var joy_dir_x = Input.get_axis(\"L\", \"R\")
+	if (joy_dir_x != 0):
+		motion.z = -joy_dir_x * 4.0
+	else:
+		motion.z /= 1.1
+	
+	if (not is_on_floor()):
+		motion.y -= grav
+	else:
+		motion.y = 0.0
+	clampf(motion.y, -max_y_velo, max_y_velo)
+	
+	velocity = motion
+	move_and_slide()
+	
+	rotation = rigid.rotation
+	
+	#rigid.global_position = global_position
+"
+
+[sub_resource type="BoxMesh" id="BoxMesh_gw3jd"]
+size = Vector3(2, 0.5, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u3s0r"]
+size = Vector3(2, 0.5, 2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ux3jj"]
+height = 0.5
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_kfski"]
+data = PackedVector3Array(-2.5, -2.5, 2.5, -2.5, -2.5, -2.5, -2.5, 2.5, -2.5, 2.5, -2.5, -2.5, -2.5, -2.5, -2.5, -2.5, -2.5, 2.5, -2.5, 2.5, -2.5, -2.5, -2.5, -2.5, 2.5, -2.5, -2.5, -2.5, 2.5, -2.5, -2.5, 2.5, 2.5, -2.5, -2.5, 2.5, -2.5, -2.5, 2.5, -2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, -2.5, 2.5, 2.5, -2.5, 2.5, -2.5, -2.5, -2.5, 2.5, 2.5, -2.5, 2.5, 2.5, -2.5, -2.5, 2.5, 2.5, 2.5, 2.5, -2.5, 2.5, -2.5, -2.5, 2.5, 2.5, -2.5, -2.5, 2.5, -2.5, 2.5, 2.5, 2.5, 2.5, 2.5, -2.5, -2.5, 2.5, 2.5, -2.5, -2.5, 2.5, -2.5, -2.5, 2.5, -2.5, 2.5, 2.5, -2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, -2.5, 2.5, -2.5, -2.5)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_musa0"]
+data = PackedVector3Array(-37.3115, -1, 39.1815, -37.3115, -1, -39.1815, -37.3115, 1, -39.1815, 37.3115, -1, -39.1815, -37.3115, -1, -39.1815, -37.3115, -1, 39.1815, -37.3115, 1, -39.1815, -37.3115, -1, -39.1815, 37.3115, -1, -39.1815, -37.3115, 1, -39.1815, -37.3115, 1, 39.1815, -37.3115, -1, 39.1815, -37.3115, -1, 39.1815, -37.3115, 1, 39.1815, 37.3115, 1, 39.1815, 37.3115, 1, 39.1815, -37.3115, 1, 39.1815, -37.3115, 1, -39.1815, -37.3115, -1, 39.1815, 37.3115, -1, 39.1815, 37.3115, -1, -39.1815, 37.3115, 1, 39.1815, 37.3115, -1, 39.1815, -37.3115, -1, 39.1815, 37.3115, -1, -39.1815, 37.3115, -1, 39.1815, 37.3115, 1, 39.1815, 37.3115, -1, -39.1815, 37.3115, 1, -39.1815, -37.3115, 1, -39.1815, -37.3115, 1, -39.1815, 37.3115, 1, -39.1815, 37.3115, 1, 39.1815, 37.3115, 1, 39.1815, 37.3115, 1, -39.1815, 37.3115, -1, -39.1815)
+
+[node name="CharbodyAngular" type="Node3D" unique_id=922224203]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1772624692]
+environment = SubResource("Environment_kfski")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1261105386]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1835703539 node_paths=PackedStringArray("rigid")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6511683, -2.6284199)
+collision_layer = 0
+script = SubResource("GDScript_gw3jd")
+rigid = NodePath("../CharacterBody3D2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=584413495]
+mesh = SubResource("BoxMesh_gw3jd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1909443524]
+shape = SubResource("BoxShape3D_u3s0r")
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="CharacterBody3D" unique_id=781770480]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.79002047, 0, 0.52842426)
+shape = SubResource("CylinderShape3D_ux3jj")
+target_position = Vector3(-0.49, 0, 0)
+
+[node name="ShapeCast3D2" type="ShapeCast3D" parent="CharacterBody3D" unique_id=1047784542]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.79, 0, -0.528)
+shape = SubResource("CylinderShape3D_ux3jj")
+target_position = Vector3(-0.49, 0, 0)
+
+[node name="ShapeCast3D3" type="ShapeCast3D" parent="CharacterBody3D" unique_id=927403690]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.79, 0, 0.52842426)
+shape = SubResource("CylinderShape3D_ux3jj")
+target_position = Vector3(-0.49, 0, 0)
+
+[node name="ShapeCast3D4" type="ShapeCast3D" parent="CharacterBody3D" unique_id=2043630859]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.79, 0, -0.528)
+shape = SubResource("CylinderShape3D_ux3jj")
+target_position = Vector3(-0.49, 0, 0)
+
+[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="." unique_id=1376923173]
+transform = Transform3D(1, -1.4901161e-08, -1.4901161e-08, -1.4901161e-08, 1, -2.9802322e-08, -1.4901161e-08, 0, 1, 0, 3.394804, -2.6284199)
+node_a = NodePath("../CharacterBody3D")
+node_b = NodePath("../CharacterBody3D2")
+angular_limit_x/upper_angle = 0.34906584
+angular_limit_x/lower_angle = -0.34906584
+angular_limit_z/upper_angle = 0.34906584
+angular_limit_z/lower_angle = -0.34906584
+
+[node name="CharacterBody3D2" type="RigidBody3D" parent="." unique_id=1750522894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.601, -2.628)
+visible = false
+collision_layer = 0
+gravity_scale = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D2" unique_id=1496526601]
+mesh = SubResource("BoxMesh_gw3jd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D2" unique_id=1000499256]
+shape = SubResource("BoxShape3D_u3s0r")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=2960620]
+transform = Transform3D(1, 0, 0, 0, 0.93836784, -0.3456382, 0, 0.3456382, 0.93836784, 0, -1.6805801, 2.274344)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D2" unique_id=263111965]
+size = Vector3(5, 5, 5)
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=121757204]
+shape = SubResource("ConcavePolygonShape3D_kfski")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=2001637860]
+transform = Transform3D(1, 0, 0, 0, 0.97062075, 0.24061444, 0, -0.24061444, 0.97062075, 0, -1.8342526, -2.6738896)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D3" unique_id=1517750514]
+size = Vector3(5, 5, 5)
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=589014409]
+shape = SubResource("ConcavePolygonShape3D_kfski")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=761355254]
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="StaticBody3D" unique_id=41393342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+size = Vector3(74.623, 2, 78.363)
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1847752642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("ConcavePolygonShape3D_musa0")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=723739158]
+transform = Transform3D(0.030301932, -0.52967596, 0.8476587, -2.6924873e-09, 0.8480481, 0.5299193, -0.9995408, -0.01605758, 0.025697494, 4.6724873, 4.293077, -1.8987403)
